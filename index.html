@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frete Brasil - App do Motorista</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .hidden-view { display: none !important; }
+        body { -webkit-tap-highlight-color: transparent; }
+</head>
+<body class="bg-slate-200 font-sans">
+
+    <div class="app-container bg-slate-50 shadow-2xl border-x border-slate-300">
+        
+        <!-- TELA DE LOGIN -->
+        <div id="view-login" class="view min-h-screen bg-[#001F3F] flex flex-col items-center justify-center p-6 text-white">
+            <div class="w-full max-w-md animate-in fade-in slide-in-from-bottom-4 duration-700">
+                <div class="flex justify-center mb-8">
+                    <div class="bg-yellow-400 p-4 rounded-2xl shadow-xl rotate-3">
+                        <i data-lucide="truck" class="w-12 h-12 text-[#001F3F]"></i>
+                    </div>
+                </div>
+                <h1 class="text-3xl font-black text-center mb-2 tracking-tighter uppercase">Frete Brasil</h1>
+                <p class="text-center text-slate-400 mb-10 text-sm">Acesso Restrito ao Motorista Parceiro</p>
+                
+                <form onsubmit="handleLogin(event)" class="space-y-4">
+                    <input type="text" placeholder="Usuário ou CPF" class="w-full p-4 rounded-xl bg-white/10 border border-white/20 outline-none focus:border-yellow-400 transition-all" required>
+                    <input type="password" placeholder="Senha" class="w-full p-4 rounded-xl bg-white/10 border border-white/20 outline-none focus:border-yellow-400 transition-all" required>
+                    <button id="btn-login" class="w-full bg-yellow-400 hover:bg-yellow-500 text-[#001F3F] p-4 rounded-xl font-black text-lg transition-all shadow-lg uppercase tracking-tighter flex items-center justify-center gap-2">
+                        <span>Entrar no App</span>
+                        <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                    </button>
+                </form>
+                <p class="text-center mt-6 text-xs text-slate-500">Versão 4.2.1 - Sistema de Logística Nacional</p>
+            </div>
+        </div>
+
+        <!-- DASHBOARD PRINCIPAL -->
+        <div id="view-dashboard" class="view hidden-view min-h-screen flex flex-col">
+            <header class="bg-white p-6 border-b border-slate-200 flex justify-between items-center sticky top-0 z-10">
+                <div>
+                    <p class="text-xs font-bold text-slate-400 uppercase tracking-widest">Bem-vindo,</p>
+                    <h2 class="text-xl font-black text-slate-900 tracking-tighter">Motorista Parceiro</h2>
+                </div>
+                <div class="relative p-2 bg-slate-100 rounded-full cursor-pointer" onclick="showView('pix')">
+                    <i data-lucide="wallet" class="w-6 h-6 text-slate-600"></i>
+                    <div class="absolute top-0 right-0 w-3 h-3 bg-red-500 border-2 border-white rounded-full animate-ping"></div>
+                </div>
+            </header>
+
+            <main class="flex-1 p-6 space-y-6 pb-24">
+                <div class="bg-gradient-to-br from-[#001F3F] to-blue-800 p-6 rounded-3xl text-white shadow-xl relative overflow-hidden">
+                    <div class="relative z-10">
+                        <p class="text-xs font-bold opacity-70 uppercase mb-1">Saldo Disponível</p>
+                        <h3 class="text-3xl font-black mb-4 tracking-tighter">R$ 0,00</h3>
+                        <button onclick="showView('pix')" class="bg-yellow-400 text-[#001F3F] px-4 py-2 rounded-lg text-xs font-black uppercase tracking-tighter hover:scale-105 transition-transform">
+                            Ativar Recebimentos
+                        </button>
+                    </div>
+                    <i data-lucide="truck" class="absolute -bottom-4 -right-4 w-32 h-32 text-white/10 rotate-12"></i>
+                </div>
+
+                <div>
+                    <div class="flex justify-between items-center mb-4">
+                        <h4 class="font-black text-slate-900 uppercase tracking-tighter text-sm">Fretes Disponíveis</h4>
+                        <span class="text-[10px] font-bold bg-green-100 text-green-600 px-2 py-1 rounded-full uppercase">Atualizado agora</span>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <!-- Frete 1 -->
+                        <div onclick="showView('pix')" class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:border-blue-400 transition-all cursor-pointer group">
+                            <div class="flex justify-between items-start mb-4">
+                                <div class="flex items-center gap-3">
+                                    <div class="p-2 bg-slate-100 rounded-lg group-hover:bg-blue-50 transition-colors"><i data-lucide="map-pin" class="w-5 h-5 text-slate-600 group-hover:text-blue-600"></i></div>
+                                    <div><p class="text-xs font-bold text-slate-400 uppercase">Santos, SP</p><p class="text-sm font-black text-slate-900">Recife, PE</p></div>
+                                </div>
+                                <div class="text-right"><p class="text-lg font-black text-blue-600">R$ 8.400,00</p><p class="text-[10px] font-bold text-slate-400 uppercase">Bitrem • 45t</p></div>
+                            </div>
+                            <div class="flex justify-end"><button class="text-xs font-black text-blue-600 flex items-center gap-1 group-hover:translate-x-1 transition-transform">ACEITAR FRETE <i data-lucide="chevron-right" class="w-3 h-3"></i></button></div>
+                        </div>
+                        <!-- Frete 2 -->
+                        <div onclick="showView('pix')" class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:border-blue-400 transition-all cursor-pointer group">
+                            <div class="flex justify-between items-start mb-4">
+                                <div class="flex items-center gap-3">
+                                    <div class="p-2 bg-slate-100 rounded-lg group-hover:bg-blue-50 transition-colors"><i data-lucide="map-pin" class="w-5 h-5 text-slate-600 group-hover:text-blue-600"></i></div>
+                                    <div><p class="text-xs font-bold text-slate-400 uppercase">Curitiba, PR</p><p class="text-sm font-black text-slate-900">Manaus, AM</p></div>
+                                </div>
+                                <div class="text-right"><p class="text-lg font-black text-blue-600">R$ 12.200,00</p><p class="text-[10px] font-bold text-slate-400 uppercase">Sider • 20t</p></div>
+                            </div>
+                            <div class="flex justify-end"><button class="text-xs font-black text-blue-600 flex items-center gap-1 group-hover:translate-x-1 transition-transform">ACEITAR FRETE <i data-lucide="chevron-right" class="w-3 h-3"></i></button></div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <nav class="fixed bottom-0 max-w-[450px] w-full bg-white border-t border-slate-200 px-8 py-4 flex justify-between items-center z-20">
+                <div class="flex flex-col items-center gap-1 text-blue-600 cursor-pointer">
+                    <i data-lucide="truck" class="w-6 h-6"></i>
+                    <span class="text-[10px] font-bold uppercase">Fretes</span>
+                </div>
+                <div onclick="showView('pix')" class="flex flex-col items-center gap-1 text-slate-400 hover:text-blue-600 cursor-pointer transition-colors">
+                    <i data-lucide="wallet" class="w-6 h-6"></i>
+                    <span class="text-[10px] font-bold uppercase">Carteira</span>
+                </div>
+                <div class="flex flex-col items-center gap-1 text-slate-400 hover:text-blue-600 cursor-pointer transition-colors">
+                    <i data-lucide="user" class="w-6 h-6"></i>
+                    <span class="text-[10px] font-bold uppercase">Perfil</span>
+                </div>
+            </nav>
+        </div>
+
+        <!-- TELA DE CADASTRO PIX -->
+        <div id="view-pix" class="view hidden-view min-h-screen bg-white flex flex-col">
+            <div class="p-6 flex items-center gap-4 border-b border-slate-100">
+                <button onclick="showView('dashboard')" class="p-2 hover:bg-slate-100 rounded-full transition-colors">
+                    <i data-lucide="arrow-left" class="w-6 h-6 text-slate-600"></i>
+                </button>
+                <h2 class="text-xl font-black text-slate-900 tracking-tighter">Configurar Pagamentos</h2>
+            </div>
+            
+            <div class="p-6 flex-1">
+                <div class="bg-blue-50 p-6 rounded-3xl border border-blue-100 mb-8 flex gap-4">
+                    <div class="p-3 bg-blue-600 text-white rounded-2xl h-fit">
+                        <i data-lucide="wallet" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <p class="font-bold text-blue-900">Liberação de Crédito</p>
+                        <p class="text-sm text-blue-700">Cadastre sua chave Pix para receber adiantamentos de 60% instantaneamente.</p>
+                    </div>
+                </div>
+
+                <form onsubmit="handlePixSubmit(event)" class="space-y-6">
+                    <div class="space-y-2">
+                        <label class="text-xs font-black text-slate-500 uppercase tracking-widest ml-1">Chave Pix (CPF, E-mail ou Aleatória)</label>
+                        <input type="text" id="pix-key" placeholder="Insira sua chave aqui" class="w-full p-4 rounded-2xl border-2 border-slate-100 focus:border-blue-600 outline-none transition-all font-bold text-slate-900 bg-slate-50" required>
+                    </div>
+                    <button id="btn-pix" class="w-full bg-blue-600 hover:bg-blue-700 text-white p-5 rounded-2xl font-black text-lg transition-all shadow-xl uppercase tracking-tighter flex items-center justify-center gap-2">
+                        <span>Vincular Chave e Liberar</span>
+                        <i data-lucide="check-circle-2" class="w-6 h-6"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- TELA DE BLOQUEIO FINAL -->
+        <div id="view-locked" class="view hidden-view min-h-screen bg-slate-50 flex flex-col items-center justify-center p-6 text-center">
+            <div class="max-w-sm w-full bg-white p-8 rounded-[2.5rem] shadow-2xl border border-slate-200 animate-in zoom-in-95 duration-500">
+                <div class="w-20 h-20 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <i data-lucide="clock" class="w-10 h-10 animate-pulse"></i>
+                </div>
+                <h2 class="text-2xl font-black text-slate-900 mb-4 tracking-tighter">Conta em Processamento</h2>
+                <p class="text-slate-600 mb-8 leading-relaxed">
+                    Sua chave Pix foi vinculada com sucesso. Para garantir a segurança dos pagamentos, sua conta está passando por <span class="font-bold text-blue-600">validação final de segurança</span>.
+                </p>
+                <div class="bg-slate-100 p-4 rounded-2xl border border-slate-200 mb-8">
+                    <p class="text-xs font-bold text-slate-500 uppercase mb-1">Tempo estimado</p>
+                    <p class="text-2xl font-black text-slate-900">24 Horas</p>
+                </div>
+                <div class="flex items-center justify-center gap-2 text-sm font-bold text-blue-600">
+                    <i data-lucide="shield-check" class="w-4 h-4"></i>
+                    Aguarde a finalização
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Inicializa ícones do Lucide
+        lucide.createIcons();
+
+        // Função para trocar de tela
+        function showView(viewId) {
+            document.querySelectorAll('.view').forEach(view => {
+                view.classList.add('hidden-view');
+            });
+            document.getElementById('view-' + viewId).classList.remove('hidden-view');
+            window.scrollTo(0, 0);
+        }
+
+        // Lógica de Login
+        function handleLogin(e) {
+            e.preventDefault();
+            const btn = document.getElementById('btn-login');
+            btn.disabled = true;
+            btn.innerHTML = '<span>Validando...</span>';
+            
+            setTimeout(() => {
+                showView('dashboard');
+                btn.disabled = false;
+                btn.innerHTML = '<span>Entrar no App</span> <i data-lucide="chevron-right" class="w-5 h-5"></i>';
+                lucide.createIcons();
+            }, 1500);
+        }
+
+        // Lógica de Cadastro Pix
+        function handlePixSubmit(e) {
+            e.preventDefault();
+            const btn = document.getElementById('btn-pix');
+            btn.disabled = true;
+            btn.innerHTML = '<span>Sincronizando...</span>';
+            
+            setTimeout(() => {
+                showView('locked');
+                btn.disabled = false;
+                btn.innerHTML = '<span>Vincular Chave e Liberar</span> <i data-lucide="check-circle-2" class="w-6 h-6"></i>';
+                lucide.createIcons();
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
